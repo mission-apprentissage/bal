@@ -55,7 +55,9 @@ Vous pouvez maintenant poursuivre avec le [Deploiement de l'application](#deploi
 
 ### Release Application
 
-La création de release dépend de l'etat local de votre environnement, il est recommandé d'utiliser les releases créés automatiquement pour tout commit sur `main` via la Github Action `Release version`.
+La création de release dépend de l'etat local de votre environnement, il est recommandé d'utiliser les releases créés automatiquement sur `main` via la Github Action `Release version`.
+
+Cette action lance `semantic-release` à chaque commit sur `main`, mais une release n'est créée que si un commit depuis la dernière version est de type `feat`, `fix` ou `perf` (ou contient un `BREAKING CHANGE`). Les commits `chore`, `docs` ou `refactor` ne produisent ni version ni image Docker : une montée de dépendance ou de version de Node qui doit être déployée se livre donc en `fix`.
 
 Si vous souhaitez effectuer une release manuelle veuillez vous référé à la section suivante.
 
